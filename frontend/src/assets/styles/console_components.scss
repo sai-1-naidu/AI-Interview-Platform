@@ -1,0 +1,78 @@
+// Custom Interface Architecture Overrides
+.bg-app {
+  background-color: var(--bg-app);
+  transition: background-color 0.3s ease;
+}
+
+.text-current {
+  color: var(--text-main);
+}
+
+// Sidebar Mechanics Configuration
+.sidebar-nav {
+  width: 280px;
+  height: calc(100vh - 32px);
+  z-index: 100;
+  
+  .nav-link {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    &:hover {
+      background: rgba(var(--primary-rgb), 0.08);
+      transform: translateX(4px);
+    }
+    
+    &.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(124, 58, 237, 0.1));
+      border-left: 4px solid rgb(var(--primary-rgb));
+    }
+  }
+}
+
+// Layout Offset for Fixed Left Sidebar
+@media (min-width: 992px) {
+  .dashboard-layout-offset {
+    margin-left: 300px;
+  }
+}
+
+// Data Component Styling Integration
+.border-glass {
+  border-color: var(--border-glass) !important;
+}
+
+.border-glass-light {
+  border-bottom: 1px solid rgba(var(--text-muted), 0.1);
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.tracking-wider {
+  letter-spacing: 0.08em;
+}
+
+.shadow-xs {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.border-dashed {
+  border-style: dashed !important;
+  border-width: 2px !important;
+  border-color: rgba(var(--primary-rgb), 0.3) !important;
+}
+
+// System Pulse Animation Engine
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.97); }
+}
+
+.animate-pulse {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}

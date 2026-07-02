@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-family-sans-serif: 'Poppins', sans-serif;
+  --primary-rgb: 37, 99, 235;     // #2563EB
+  --secondary-rgb: 79, 70, 229;   // #4F46E5
+  --accent-rgb: 124, 58, 237;     // #7C3AED
+  
+  // Light Mode Variables
+  --bg-app: #F8FAFC;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --border-glass: rgba(255, 255, 255, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+  --glass-blur: blur(12px);
+}
+
+[data-theme='dark'] {
+  --bg-app: #0F172A;
+  --bg-card: rgba(30, 41, 59, 0.7);
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-glass: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --glass-blur: blur(16px);
+}
+
+body {
+  font-family: var(--font-family-sans-serif);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+// Global Glassmorphism Modifier
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, rgb(var(--primary-rgb)), rgb(var(--accent-rgb)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-bg-glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(37, 99, 235, 0) 70%);
+  filter: blur(50px);
+  z-index: -1;
+}
+// 1. Give the fixed nav container a base z-index and isolated glass backing during scroll positions
+nav.navbar.fixed-top {
+  z-index: 1040;
+}
+
+// 2. Add an elegant relative backdrop block layer below sections to isolate stacking layers
+section {
+  position: relative;
+  z-index: 1;
+  padding-top: 5rem;    // Adds layout breathing space between stacked blocks
+  padding-bottom: 5rem;
+}
+
+// 3. Keep the background ambient glows securely below content blocks
+.gradient-bg-glow {
+  pointer-events: none; // Ensures glows never hijack cursor gestures or clicks
+  z-index: -1 !important;
+}
